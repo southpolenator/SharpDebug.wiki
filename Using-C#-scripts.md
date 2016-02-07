@@ -1,5 +1,3 @@
-# Using C# scripts
-
 ## Installing C# scripts and using it in WinDbg
 
 ### Installing C# scripts support
