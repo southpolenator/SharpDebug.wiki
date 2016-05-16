@@ -182,9 +182,9 @@ Template arguments are extracted from OriginalType string and can be used inside
 |-
 ! Variable !! Value
 |-
-| ${field} || Maps to: variable.GetField("<field_name>")
+| ${field} || Maps to: variable.GetField("[field_name]")
 |-
-| ${fieldOffset} || Maps to: variable.GetFieldOffset("<field_name>")
+| ${fieldOffset} || Maps to: variable.GetFieldOffset("[field_name]")
 |-
 | ${newType} || It maps to output of NewType trasformation string
 |-
