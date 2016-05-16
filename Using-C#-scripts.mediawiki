@@ -6,20 +6,20 @@ Copy flavor you need from [https://github.com/southpolenator/WinDbgCs/releases O
 (note: you can use only release build if you don't have Visual Studio 2015 installed).
 
 === Loading CsScripts plugin into WinDbg ===
-Use WinDbg [https://msdn.microsoft.com/en-us/library/windows/hardware/ff563964%28v=vs.85%29.aspx .load] command and point it to address of CsScripts.dll. For example:
- .load C:\debuggers\winext\CsScripts.dll
+Use WinDbg [https://msdn.microsoft.com/en-us/library/windows/hardware/ff563964%28v=vs.85%29.aspx .load] command and point it to address of CsDebugScript.WinDbg.dll. For example:
+ .load C:\debuggers\winext\CsDebugScript.WinDbg.dll
 
 === Executing C# script ===
-Use <b>!execute</b> command exported from CsScripts extension:
+Use <b>!execute</b> command exported from CsDebugScript.WinDbg extension:
  !execute path_to_cs_script [optional arguments given to the script]
 For example:
  !execute C:\Scripts\myscript.csx
 In case you have one more extension that exports <b>!execute</b> command, you must specify extension at the beginning:
- !CsScripts.execute c:\Scripts\myscript.csx
+ !CsDebugScript.WinDbg.execute c:\Scripts\myscript.csx
 
 === Entering interactive mode ===
-Use <b>!interactive</b> command exported from CsScripts extension:
- !CsScripts.interactive
+Use <b>!interactive</b> command exported from CsDebugScript.WinDbg extension:
+ !CsDebugScript.WinDbg.interactive
 Interactive mode can execute both WinDbg commands and C# expressions. C# expression saves the state and must end with semicolon (;). WinDbg commands start with #dbg. For example you can enter following commands and not get an error:
  var a = Threads[0];
  #dbg kn
