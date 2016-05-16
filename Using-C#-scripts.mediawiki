@@ -5,7 +5,7 @@ Copy flavor you need from [https://github.com/southpolenator/WinDbgCs/releases O
 
 (note: you can use only release build if you don't have Visual Studio 2015 installed).
 
-=== Loading CsScripts plugin into WinDbg ===
+=== Loading CsDebugScript.WinDbg plugin into WinDbg ===
 Use WinDbg [https://msdn.microsoft.com/en-us/library/windows/hardware/ff563964%28v=vs.85%29.aspx .load] command and point it to address of CsDebugScript.WinDbg.dll. For example:
  .load C:\debuggers\winext\CsDebugScript.WinDbg.dll
 
@@ -119,37 +119,37 @@ we can have sample script that is referencing that helper file, script.csx:
 
 === Referencing assemblies in scripts ===
 You now have huge collection of common code and compiling scripts is not that fast any more, you should create .NET library (dll) and just reference it from the script:
- #r "CsScripts.CommonUserTypes.dll"
- using std = CsScripts.CommonUserTypes.NativeTypes.std;
+ #r "CsDebugScript.CommonUserTypes.dll"
+ using std = CsDebugScript.CommonUserTypes.NativeTypes.std;
  
  var variable = Process.Current.GetGlobal("mymodule!globalVariable");
  var s = variable.CastAs<std.wstring>();
 
 === I would like to automate dump processing with C# ===
-Please take a look at [https://github.com/southpolenator/WinDbgCs/blob/master/CsScriptManagedTest/Program.cs CsScripts managed test]. It shows how to:
+Please take a look at [https://github.com/southpolenator/WinDbgCs/blob/master/Tests/CsDebugScript.Engine.Test/Program.cs CsDebugScript.Engine.Test]. It shows how to:
 * Open a dump
 * Execute some C# code against it
 * Execute C# script
 
 == Exporting User types from PDB file ==
-You have a lot of classes in your project and you would like to have typed access in scripts or be safe when field gets renamed. Use geniously named tool GenerateUserTypesFromPdb.
+You have a lot of classes in your project and you would like to have typed access in scripts or be safe when field gets renamed. Use tool CsDebugScript.CodeGen.
 
 === Sample usage ===
 This command will export only MyType from the PDB. Built-in types will also be exported.
- GenerateUserTypesFromPdb -p myPdb.pdb -t MyType
+ CsDebugScript.CodeGen -p myPdb.pdb -t MyType
 This command will export two user types and if one of them has field that points to another, it will be correctly exported.
- GenerateUserTypesFromPdb -p myPdb.pdb -t MyType,MySecondType
+ CsDebugScript.CodeGen -p myPdb.pdb -t MyType,MySecondType
 
 === Using XML export configuration file ===
- GenerateUserTypesFromPdb -p myPdb.pdb -x export.xml
+ CsDebugScript.CodeGen -p myPdb.pdb -x export.xml
 Where export.xml looks like:
  <XmlConfig>
    <Types>
      <Type Name="MyTestClass" />
    </Types>
    <Transformations>
-     <Transformation OriginalType="std::basic_string&lt;wchar_t,${char_traits},${allocator}&gt;" NewType="CsScripts.CommonUserTypes.NativeTypes.std.wstring" Constructor="${new}" />
-     <Transformation OriginalType="std::vector&lt;${T},${allocator}&gt;" NewType="CsScripts.CommonUserTypes.NativeTypes.std.vector&lt;${T}&gt;" Constructor="${new}" />
+     <Transformation OriginalType="std::basic_string&lt;wchar_t,${char_traits},${allocator}&gt;" NewType="CsDebugScript.CommonUserTypes.NativeTypes.std.wstring" Constructor="${new}" />
+     <Transformation OriginalType="std::vector&lt;${T},${allocator}&gt;" NewType="CsDebugScript.CommonUserTypes.NativeTypes.std.vector&lt;${T}&gt;" Constructor="${new}" />
    </Transformations>
  </XmlConfig>
 
