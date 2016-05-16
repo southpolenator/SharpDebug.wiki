@@ -103,7 +103,7 @@ Using C# statement must be located at the top of the script. It is supposed to b
  using System.Linq;
 
 === Importing files into scripts ===
-Having multiple script files is preferable as script files should share common code. That being said, imported scripts can contain class and function definitions. For example, having this helper script file, helper.cs:
+Having multiple script files is preferable as script files should share common code. That being said, imported scripts can contain class and function definitions. For example, having this helper script file, helper.csx:
  using System;
  
  void HelpMe(string text)
@@ -111,8 +111,8 @@ Having multiple script files is preferable as script files should share common c
      writeln(text);
  }
 
-we can have sample script that is referencing that helper file, script.cs:
- #load "helper.cs"
+we can have sample script that is referencing that helper file, script.csx:
+ #load "helper.csx"
  
  Console.Error.WriteLine("This is sample error");
  HelpMe("It works!");
