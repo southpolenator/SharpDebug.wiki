@@ -1,29 +1,34 @@
-== Installing C# scripts and using it in WinDbg ==
+== Installing C# debug scripts and using it in WinDbg ==
 
-=== Installing C# scripts support ===
+=== Installing C# debug scripts support ===
 Copy flavor you need from [https://github.com/southpolenator/WinDbgCs/releases Offical build location] (or build it yourself from [https://github.com/southpolenator/WinDbgCs source code]) to your local hard drive. Since builds are linked with Visual Studio 2015, you need to install [http://www.microsoft.com/en-us/download/details.aspx?id=48145 Visual C++ Redistributable for Visual Studio 2015].
 
 (note: you can use only release build if you don't have Visual Studio 2015 installed).
 
-=== Loading CsDebugScript.WinDbg plugin into WinDbg ===
+=== Loading CsDebugScript plugin into WinDbg ===
 Use WinDbg [https://msdn.microsoft.com/en-us/library/windows/hardware/ff563964%28v=vs.85%29.aspx .load] command and point it to address of CsDebugScript.WinDbg.dll. For example:
  .load C:\debuggers\winext\CsDebugScript.WinDbg.dll
 
 === Executing C# script ===
 Use <b>!execute</b> command exported from CsDebugScript.WinDbg extension:
- !execute path_to_cs_script [optional arguments given to the script]
+ !execute path_to_csx_script [optional arguments given to the script]
 For example:
  !execute C:\Scripts\myscript.csx
 In case you have one more extension that exports <b>!execute</b> command, you must specify extension at the beginning:
- !CsDebugScript.WinDbg.execute c:\Scripts\myscript.csx
+ !CsDebugScript.execute c:\Scripts\myscript.csx
 
 === Entering interactive mode ===
-Use <b>!interactive</b> command exported from CsDebugScript.WinDbg extension:
- !CsDebugScript.WinDbg.interactive
+Use <b>!interactive</b> command exported from CsDebugScript extension:
+ !CsDebugScript.interactive
 Interactive mode can execute both WinDbg commands and C# expressions. C# expression saves the state and must end with semicolon (;). WinDbg commands start with #dbg. For example you can enter following commands and not get an error:
  var a = Threads[0];
  #dbg kn
  writeln("{0}:{1}", a.Id, a.SystemId);
+
+=== Entering UI interactive mode ===
+Use <b>!openui</b> command exported from CsDebugScript extension:
+ !CsDebugScript.openui
+UI interactive mode is more powerful than regular interactive mode as it provides C# editor, completion window, XML documentation, etc.
 
 == Tutorial scripts ==
 
@@ -103,7 +108,7 @@ Using C# statement must be located at the top of the script. It is supposed to b
  using System.Linq;
 
 === Importing files into scripts ===
-Having multiple script files is preferable as script files should share common code. That being said, imported scripts can contain class and function definitions. For example, having this helper script file, helper.csx:
+Having multiple script files is preferable as script files should share common code. For example, having this helper script file, helper.csx:
  using System;
  
  void HelpMe(string text)
@@ -141,12 +146,15 @@ This command will export two user types and if one of them has field that points
  CsDebugScript.CodeGen -p myPdb.pdb -t MyType,MySecondType
 
 === Using XML export configuration file ===
- CsDebugScript.CodeGen -p myPdb.pdb -x export.xml
+ CsDebugScript.CodeGen -p -x export.xml
 Where export.xml looks like:
  <XmlConfig>
    <Types>
      <Type Name="MyTestClass" />
    </Types>
+   <Modules>
+     <Module Namespace="MyModule" PdbPath="myPdb.pdb"/>
+   </Modules>
    <Transformations>
      <Transformation OriginalType="std::basic_string&lt;wchar_t,${char_traits},${allocator}&gt;" NewType="CsDebugScript.CommonUserTypes.NativeTypes.std.wstring" Constructor="${new}" />
      <Transformation OriginalType="std::vector&lt;${T},${allocator}&gt;" NewType="CsDebugScript.CommonUserTypes.NativeTypes.std.vector&lt;${T}&gt;" Constructor="${new}" />
