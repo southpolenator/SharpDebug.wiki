@@ -131,10 +131,7 @@ You now have huge collection of common code and compiling scripts is not that fa
  var s = variable.CastAs<std.wstring>();
 
 === I would like to automate dump processing with C# ===
-Please take a look at [https://github.com/southpolenator/WinDbgCs/blob/master/Tests/CsDebugScript.Engine.Test/Program.cs CsDebugScript.Engine.Test]. It shows how to:
-* Open a dump
-* Execute some C# code against it
-* Execute C# script
+Please take a look at [https://github.com/southpolenator/WinDbgCs/wiki/Automate-dump-processing-with-C%23 Automate dump processing with C#].
 
 == Exporting User types from PDB file ==
 You have a lot of classes in your project and you would like to have typed access in scripts or be safe when field gets renamed. Use tool CsDebugScript.CodeGen.
