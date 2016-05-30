@@ -1,5 +1,14 @@
-## Creating a new project using Visual Studio
+## Creating a new project that uses only engine and DbgEng
 * Create a new project (you can use Console Application)
+* Add NuGet package [CsDebugScript.Engine](https://www.nuget.org/packages/CsDebugScript.Engine)
+* Add initialization code:  
+`var debugClient = DbgEngManaged.DebugClient.OpenDumpFile("path_to_dump_file", "symbol_path;srv*");`  
+`CsDebugScript.Engine.Context.Initialize(debugClient);`  
+`// After this line, you can execute any code that can be executed in the script`
+
+## Creating a new project that uses scripting and UI
+* Create a new project (you can use Console Application)
+* Set .NET version to 4.6
 * Add NuGet package [CsDebugScript.UI](https://www.nuget.org/packages/CsDebugScript.UI)
 * Add code that looks like this:  
 `var debugClient = DbgEngManaged.DebugClient.OpenDumpFile("path_to_dump_file", "symbol_path;srv*");`  
