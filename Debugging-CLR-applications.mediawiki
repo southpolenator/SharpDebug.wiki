@@ -1,5 +1,6 @@
 == Working with CLR applications ==
 Most of the things will work automatically the same way you use it for native applications. When WinDbg doesn't know how to get CLR stack trace correctly, you can find ClrThread and get ClrStackTrace. There are also CLR specific classes that help with debugging CLR applications.
+Debugging CLR applications is using [https://github.com/Microsoft/clrmd ClrMD].
 
 === Enumerating CLR runtimes in the process ===
  foreach (Runtime runtime in Process.Current.ClrRuntimes)
