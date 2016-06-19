@@ -24,11 +24,13 @@ Interactive mode can execute both WinDbg commands and C# expressions. C# express
  var a = Threads[0];
  #dbg kn
  writeln("{0}:{1}", a.Id, a.SystemId);
+[https://github.com/southpolenator/WinDbgCs/wiki/WinDbg-interactive-mode-screenshots#using-interactive-mode Screenshots]
 
 === Entering UI interactive mode ===
 Use <b>!openui</b> command exported from CsDebugScript extension:
  !CsDebugScript.openui
 UI interactive mode is more powerful than regular interactive mode as it provides C# editor, completion window, XML documentation, etc.
+[https://github.com/southpolenator/WinDbgCs/wiki/WinDbg-interactive-mode-screenshots#using-ui-interactive-mode Screenshots]
 
 == Tutorial scripts ==
 
